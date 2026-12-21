@@ -11,3 +11,7 @@ wheels/
 
 esp32/wifi_config.py
 data/
+
+src/mqtt_config.py
+
+src/mqtt_config.py

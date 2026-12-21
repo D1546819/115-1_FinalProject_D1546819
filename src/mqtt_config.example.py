@@ -1,0 +1,5 @@
+﻿STUDENT_ID = "D1546819"
+MQTT_BROKER = "broker.hivemq.com"
+MQTT_PORT = 1883
+MQTT_USER = ""
+MQTT_PASS = ""
