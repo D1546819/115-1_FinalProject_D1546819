@@ -1,0 +1,180 @@
+[
+    {
+        "id": "tab_fridge",
+        "type": "tab",
+        "label": "冰箱靠近警報監控",
+        "disabled": false
+    },
+    {
+        "id": "mqtt_in_fridge",
+        "type": "mqtt in",
+        "z": "tab_fridge",
+        "name": "接收冰箱狀態",
+        "topic": "D1546819/aita/esp32/fridge/status",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "broker_hivemq",
+        "inputs": 0,
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "func_fridge_parse"
+            ]
+        ]
+    },
+    {
+        "id": "func_fridge_parse",
+        "type": "function",
+        "z": "tab_fridge",
+        "name": "拆解感測與警報狀態",
+        "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') { return null; }\nconst d = p.dist;\nconst t = (p.temp !== null && p.temp !== undefined) ? p.temp : '讀取失敗';\nconst h = (p.hum !== null && p.hum !== undefined) ? p.hum : '讀取失敗';\nconst sec = (p.close_sec !== null && p.close_sec !== undefined) ? p.close_sec : 0;\nconst msgGauge = (d !== null && d !== undefined) ? { payload: d } : null;\nconst msgChart = (d !== null && d !== undefined) ? { payload: d } : null;\nconst msgEnv = { payload: '溫度 ' + t + ' °C / 濕度 ' + h + ' %' };\nconst msgStatus = { payload: p.alarm ? ('【警報響起！】已靠近 ' + sec + ' 秒') : ('正常（靠近 ' + sec + ' 秒）') };\nreturn [msgGauge, msgChart, msgEnv, msgStatus];",
+        "outputs": 4,
+        "x": 380,
+        "y": 160,
+        "wires": [
+            [
+                "ui_gauge_dist"
+            ],
+            [
+                "ui_chart_dist"
+            ],
+            [
+                "ui_text_env"
+            ],
+            [
+                "ui_text_status"
+            ]
+        ]
+    },
+    {
+        "id": "ui_gauge_dist",
+        "type": "ui_gauge",
+        "z": "tab_fridge",
+        "name": "目前距離儀表",
+        "group": "ui_group_fridge",
+        "order": 1,
+        "gtype": "gage",
+        "title": "超音波偵測距離 (cm)",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "x": 640,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ui_chart_dist",
+        "type": "ui_chart",
+        "z": "tab_fridge",
+        "name": "距離變化趨勢",
+        "group": "ui_group_fridge",
+        "order": 2,
+        "label": "距離變化趨勢圖 (cm)",
+        "chartType": "line",
+        "ymin": "0",
+        "ymax": "100",
+        "outputs": 1,
+        "x": 640,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_text_env",
+        "type": "ui_text",
+        "z": "tab_fridge",
+        "group": "ui_group_fridge",
+        "order": 3,
+        "name": "環境溫濕度",
+        "label": "環境資訊：",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 630,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ui_text_status",
+        "type": "ui_text",
+        "z": "tab_fridge",
+        "group": "ui_group_fridge",
+        "order": 4,
+        "name": "警報狀態",
+        "label": "目前狀態：",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 620,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "ui_btn_mute",
+        "type": "ui_button",
+        "z": "tab_fridge",
+        "name": "遠端靜音按鈕",
+        "group": "ui_group_fridge",
+        "order": 5,
+        "label": "遠端靜音 (mute_alarm)",
+        "payload": "mute_alarm",
+        "payloadType": "str",
+        "x": 160,
+        "y": 320,
+        "wires": [
+            [
+                "mqtt_out_cmd"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_cmd",
+        "type": "mqtt out",
+        "z": "tab_fridge",
+        "name": "發送靜音指令",
+        "topic": "D1546819/aita/esp32/fridge/cmd",
+        "qos": "1",
+        "retain": "false",
+        "broker": "broker_hivemq",
+        "x": 420,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "broker_hivemq",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "ui_group_fridge",
+        "type": "ui_group",
+        "name": "監控看板",
+        "tab": "ui_tab_fridge",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "ui_tab_fridge",
+        "type": "ui_tab",
+        "name": "冰箱靠近警報系統",
+        "icon": "dashboard"
+    },
+    {
+        "id": "73c399d9f300806a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
