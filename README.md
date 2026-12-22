@@ -26,7 +26,7 @@
 | 3 | 無源蜂鳴器模組 | MH-FMD（Passive Buzzer） | 1 | 3.3V | 以 PWM 2000 Hz 發出本地警報音 |
 | 4 | 溫濕度感測模組 | DHT11（3 腳模組） | 1（預留） | 3.3V | 預留擴充腳位（本次 MVP 實機未接，程式已容錯） |
 | 5 | 麵包板 | 830 孔標準麵包板 | 1 | - | 元件固定與 3V3 / GND 共用電源軌 |
-| 6 | 杜邦連接線 | 公對母／公對公 | 約 10 條 | - | 連接感測器、致動器與 ESP32 排針 |
+| 6 | 杜邦連接線 | 公對母／公對公 | 9 條 | - | 連接電源軌（3V3/GND）、VCC 與感測／致動訊號腳位 |
 | 7 | 供電與固定件 | Micro-USB 線（5V）＋泡棉固定 | 1 組 | DC 5V | 電腦 USB 或行動電源供電，固定於門側測試台 |
 
 ### 接線表（ESP32-WROOM-32）
@@ -46,6 +46,9 @@
 
 ### 圖 4-1 系統與網路通訊架構圖
 ![圖 4-1 系統與網路通訊架構圖](docs/architecture.png)
+
+### ESP32 實機測試紀錄（Thonny 互動環境）
+![ESP32 實機測試紀錄](docs/demo_log.png)
 
 ---
 
@@ -82,11 +85,13 @@
 ├── node-red/
 │   └── flow.json                # Node-RED 儀表板與遠端靜音流程
 ├── docs/
-│   ├── exploded_view.png        # 圖 3-1 裝置設備爆炸圖
+│   ├── exploded_view.png        # 圖 3-1 裝置設備爆炸圖（實機手繪接線標註）
 │   ├── architecture.png         # 圖 4-1 系統與網路架構圖
+│   ├── demo_log.png             # ESP32 Thonny 實機測試紀錄截圖
 │   └── topics.md                # MQTT Topic 規劃表與失效處理說明
 ├── slides/
-│   ├── final_project.pdf        # 期末專題投影片（PDF 必繳）
+│   ├── final_project.pdf        # 期末專題投影片（PDF 必繳，15 頁）
+│   ├── final_project.pptx       # 期末專題投影片原始檔（PowerPoint）
 │   └── final_project.md         # 期末專題投影片原始檔（Markdown）
 └── video/
     └── demo.mp4                 # 5～10 分鐘實機口述介紹影片（隨壓縮檔繳交）
