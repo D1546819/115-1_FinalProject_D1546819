@@ -213,10 +213,7 @@ def connect_with_backoff(
 * Node-RED Dashboard 3.6 文件：https://flows.nodered.org/node/node-red-dashboard
 * `uv` 虛擬環境管理文件：https://docs.astral.sh/uv/
 
-### AI 使用聲明（依規範揭露）
-* **使用工具**：Google Gemini、Google Antigravity。
-* **協助範圍**：拆解 `Final_project.pdf` 規範、產出 ESP32／Python／Node-RED 程式與文件草稿、協助以 MQTT v5 診斷 `mqtt.clearsky.idv.tw` 權限問題，以及產生爆炸圖／架構圖與投影片版面草稿。
-* **本人修改與驗證**：
-  1. 依實際零件將原題目調整為 HC-SR04 超音波＋MH-FMD 無源蜂鳴器，自行完成麵包板接線與 1 秒去抖動實測。
-  2. 親自操作 Thonny、PowerShell、Node-RED 與 MQTT Explorer 驗證所有情境（含 1,290 筆實測 CSV 紀錄與遠端靜音閉環）。
-  3. 逐行審閱並能說明每一支程式碼之運作邏輯，確認公開 GitHub 倉庫無任何真實密碼外洩。
+### AI 工具使用聲明（依課程規範具體揭露）
+* **使用工具**：Google Gemini、Google Antigravity（AI 開發輔助代理）。
+* **使用範圍**：(1) 解讀 Final_project.pdf 規格並協助規劃系統模組與遞迴重試函式草稿；(2) 協助 ESP32 MicroPython 程式、電腦端 src/main.py／src/storage.py、自動化測試與 Node-RED flow.json；(3) 協助以 MQTT v5 診斷 mqtt.clearsky.idv.tw 權限問題並繪製架構圖與投影片草稿。
+* **個人修改與驗證**：(1) 依手邊實際設備將原訂 DHT11 宿舍防潮改為 HC-SR04 超音波＋無源蜂鳴器，完成麵包板接線與 1 秒去抖動實測調校；(2) 於 Thonny、PowerShell、Node-RED 與 MQTT Explorer 完成端到端實機測試（取得 1,290 筆 data/fridge_log.csv 紀錄、驗證遠端靜音與斷線容錯）。

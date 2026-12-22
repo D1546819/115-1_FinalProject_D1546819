@@ -156,10 +156,7 @@ uv run tests/test_storage.py
 * Node-RED Dashboard 官方文件：https://flows.nodered.org/node/node-red-dashboard
 * `uv` Python 套件與專案管理工具文件：https://docs.astral.sh/uv/
 
-### AI 使用聲明
-* **使用工具**：Google Gemini、Google Antigravity（AI 開發輔助工具）。
-* **使用範圍**：協助解讀作業規範、產生程式架構草稿（ESP32 MicroPython 模組、Python 遞迴重試函式與 CSV 儲存模組）、排查 `mqtt.clearsky.idv.tw` MQTT v5 `Not authorized` 權限問題、產出 Node-RED 流程 JSON 與系統圖／投影片初稿。
-* **本人修改與驗證**：
-  1. 依手邊實際零件從原訂 DHT11 宿舍防潮改為 HC-SR04 超音波＋MH-FMD 無源蜂鳴器（PWM 2000 Hz），親自完成麵包板實體接線與 1 秒去抖動參數調整。
-  2. 親自於 Thonny、PowerShell、Node-RED 與 MQTT Explorer 執行實機與斷線／無硬體容錯測試，取得 `data/fridge_log.csv` 共 1,290 筆實測紀錄（含 `False → True → False` 狀態切換與逾時防呆驗證）。
-  3. 逐行檢視並理解 `esp32/main.py`、`src/main.py`、`src/storage.py` 與 `tests/test_storage.py` 之運作邏輯，確保無敏感密碼外洩至 GitHub。
+### AI 工具使用聲明（依課程規範具體揭露）
+* **使用工具**：Google Gemini、Google Antigravity（AI 開發輔助代理）。
+* **使用範圍**：(1) 解讀 Final_project.pdf 規格並協助規劃系統模組與遞迴重試函式草稿；(2) 協助 ESP32 MicroPython 程式、電腦端 src/main.py／src/storage.py、自動化測試與 Node-RED flow.json；(3) 協助以 MQTT v5 診斷 mqtt.clearsky.idv.tw 權限問題並繪製架構圖與投影片草稿。
+* **個人修改與驗證**：(1) 依手邊實際設備將原訂 DHT11 宿舍防潮改為 HC-SR04 超音波＋無源蜂鳴器，完成麵包板接線與 1 秒去抖動實測調校；(2) 於 Thonny、PowerShell、Node-RED 與 MQTT Explorer 完成端到端實機測試（取得 1,290 筆 data/fridge_log.csv 紀錄、驗證遠端靜音與斷線容錯）。
