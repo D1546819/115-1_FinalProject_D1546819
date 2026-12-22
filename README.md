@@ -47,6 +47,8 @@
 ### 圖 4-1 系統與網路通訊架構圖
 ![圖 4-1 系統與網路通訊架構圖](docs/architecture.png)
 
+<sub>註：本系統與網路通訊架構圖由 AI 輔助生成，並經本人核對與實機系統架構一致。</sub>
+
 ### ESP32 實機測試與 Node-RED 儀表板截圖
 ![Node-RED Flow 雙向流程](docs/nodered_flow.png)
 ![Node-RED Dashboard 即時警報看板](docs/nodered_dashboard.png)

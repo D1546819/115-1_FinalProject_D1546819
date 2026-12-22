@@ -49,6 +49,8 @@ title: 冰箱未關／異常靠近警報系統 - 115-1 期末專題
 
 ![圖 4-1 系統與網路通訊架構圖](../docs/architecture.png)
 
+<sub>註：本系統與網路通訊架構圖由 AI 輔助生成，並經本人核對與實機系統架構一致。</sub>
+
 * **資料流向**：`HC-SR04 量測` → `ESP32 本地 1 秒判定與蜂鳴器` → `Wi-Fi / MQTT Broker` → `Node-RED 儀表板（顯示＋遠端靜音回傳）` ＆ `Python CLI（統計＋寫入 data/fridge_log.csv）`
 
 ---
