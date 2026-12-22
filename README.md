@@ -19,20 +19,23 @@ docs/
 ```
 
 ## 硬體接線表（ESP32-WROOM-32）
-| 元件 | 模組腳位 | ESP32 腳位 | 備註 |
-| :--- | :--- | :--- | :--- |
-| HC-SR04 超音波模組 | `TRIG` / `ECHO` | `G5` / `G18` | 若為 5V 版且使用 5V 供電，`ECHO` 須經分壓電阻降壓再接 `G18` |
-| MH-FMD 無源蜂鳴器 | `I/O` | `G25` | 透過 PWM（2000 Hz）驅動 |
-| DHT11 溫濕度模組 | `DATA` | `G15`（預留） | 目前實機未接，欄位顯示 `讀取失敗`／空值，不影響警報邏輯 |
+| 元件 | 模組腳位 | ESP32 腳位 | 電壓 | 備註 |
+| :--- | :--- | :--- | :---: | :--- |
+| HC-SR04 超音波模組 | `VCC` / `TRIG` / `ECHO` / `GND` | `3V3`（或 `5V`） / `G5` / `G18` / `GND` | 3.3V / 5V | 若為 5V 版且以 5V 供電，`ECHO` 須經分壓電阻降壓再接 `G18` |
+| MH-FMD 無源蜂鳴器 | `VCC` / `I/O` / `GND` | `3V3` / `G25` / `GND` | 3.3V | 透過 PWM（2000 Hz）驅動 |
+| DHT11 溫濕度模組 | `+` / `DATA` / `-` | `3V3` / `G15` / `GND`（預留） | 3.3V | 目前實機未接，欄位顯示 `讀取失敗`／空值，不影響警報邏輯 |
 
 ## 啟動方式
 1. **ESP32 端**：將 `esp32/wifi_config.example.py` 複製為 `esp32/wifi_config.py` 並填入 Wi-Fi 資訊，連同 `esp32/main.py` 透過 Thonny 存至 ESP32 後執行。
-2. **電腦端 Python 監控**：將 `src/mqtt_config.example.py` 複製為 `src/mqtt_config.py`，於專案根目錄執行：
+2. **電腦端 Python 監控（使用 `uv` 虛擬環境）**：
+   先建立設定檔（若略過此步，程式也會自動回退至公開測試 Broker 預設值），再於專案根目錄同步環境並啟動：
    ```powershell
+   Copy-Item src/mqtt_config.example.py src/mqtt_config.py
+   uv sync
    uv run src/main.py
    ```
    紀錄會自動附加至 `data/fridge_log.csv`（已排除於 `.gitignore`）。
-3. **Node-RED Dashboard**：執行 `node-red`，開啟 `[http://127.0.0.1:1880](http://127.0.0.1:1880)` 匯入 `node-red/flow.json` 並按 **Deploy**，再到 `[http://127.0.0.1:1880/ui](http://127.0.0.1:1880/ui)` 檢視儀表板與操作遠端靜音按鈕。
+3. **Node-RED Dashboard**：執行 `node-red`，開啟 http://127.0.0.1:1880 匯入 `node-red/flow.json` 並按 **Deploy**，再到 http://127.0.0.1:1880/ui 檢視儀表板與操作遠端靜音按鈕。
 
 ## 安全與 MQTT 說明
 * 敏感設定（`esp32/wifi_config.py`、`src/mqtt_config.py`、`data/`）皆已列入 `.gitignore`，不隨專案上傳。
