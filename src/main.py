@@ -5,7 +5,15 @@ from datetime import datetime
 from typing import Dict, List
 import paho.mqtt.client as mqtt
 
-from mqtt_config import MQTT_BROKER, MQTT_PASS, MQTT_PORT, MQTT_USER, STUDENT_ID
+try:
+    from mqtt_config import MQTT_BROKER, MQTT_PASS, MQTT_PORT, MQTT_USER, STUDENT_ID
+except ModuleNotFoundError:
+    print("[提示] 未找到 src/mqtt_config.py，自動改用公開測試 Broker 預設設定。")
+    STUDENT_ID = "D1546819"
+    MQTT_BROKER = "broker.hivemq.com"
+    MQTT_PORT = 1883
+    MQTT_USER = ""
+    MQTT_PASS = ""
 from storage import calculate_history_stats, format_value, save_reading_to_csv
 
 TOPIC_STATUS = f"{STUDENT_ID}/aita/esp32/fridge/status"

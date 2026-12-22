@@ -7,13 +7,10 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
 
+# Sensitive configs and runtime data
 esp32/wifi_config.py
+src/mqtt_config.py
 data/
-
-src/mqtt_config.py
-
-src/mqtt_config.py
-
-esp32/wifi_config.py
+.DS_Store

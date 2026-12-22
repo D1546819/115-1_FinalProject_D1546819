@@ -1,12 +1,12 @@
 [project]
 name = "dorm-humidity-alert"
 version = "0.1.0"
-description = "Add your description here"
+description = "115-1 期末專題：冰箱未關／異常靠近警報系統（ESP32 + MQTT + Node-RED + Python）"
 readme = "README.md"
 authors = [
     { name = "D1546819", email = "D1546819@o365.fcu.edu.tw" }
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.11"
 dependencies = [
     "paho-mqtt>=2.2.0",
 ]
