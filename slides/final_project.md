@@ -10,7 +10,7 @@ title: 冰箱未關／異常靠近警報系統 - 115-1 期末專題
 
 * **學號**：D1546819
 * **姓名**：蘇于傑
-* **班級**：［請填入班級］
+* **班級**：人工智慧一
 * **日期**：2026-12-23
 * **技術棧**：Python (`uv`) × ESP32 (MicroPython) × MQTT × Node-RED
 * **GitHub**：https://github.com/D1546819/115-1_FinalProject_D1546819
