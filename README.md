@@ -47,7 +47,9 @@
 ### 圖 4-1 系統與網路通訊架構圖
 ![圖 4-1 系統與網路通訊架構圖](docs/architecture.png)
 
-### ESP32 實機測試紀錄（Thonny 互動環境）
+### ESP32 實機測試與 Node-RED 儀表板截圖
+![Node-RED Flow 雙向流程](docs/nodered_flow.png)
+![Node-RED Dashboard 即時警報看板](docs/nodered_dashboard.png)
 ![ESP32 實機測試紀錄](docs/demo_log.png)
 
 ---
@@ -87,10 +89,12 @@
 ├── docs/
 │   ├── exploded_view.png        # 圖 3-1 裝置設備爆炸圖（實機手繪接線標註）
 │   ├── architecture.png         # 圖 4-1 系統與網路架構圖
+│   ├── nodered_flow.png         # Node-RED 雙向通訊流程截圖
+│   ├── nodered_dashboard.png    # Node-RED Dashboard 警報實測截圖
 │   ├── demo_log.png             # ESP32 Thonny 實機測試紀錄截圖
 │   └── topics.md                # MQTT Topic 規劃表與失效處理說明
 ├── slides/
-│   ├── final_project.pdf        # 期末專題投影片（PDF 必繳，15 頁）
+│   ├── final_project.pdf        # 期末專題投影片（PDF 必繳，16 頁）
 │   ├── final_project.pptx       # 期末專題投影片原始檔（PowerPoint）
 │   └── final_project.md         # 期末專題投影片原始檔（Markdown）
 └── video/

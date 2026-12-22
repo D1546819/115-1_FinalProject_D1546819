@@ -143,20 +143,30 @@ def connect_with_backoff(
 
 ---
 
-## 11. Demo 實作畫面與系統運作驗證（Q5 Proof）
+## 11. Demo 畫面截圖：Node-RED Flow 與 Dashboard（Q5 Proof）
+
+### Node-RED 雙向通訊流程（`node-red/flow.json`）
+![Node-RED Flow](../docs/nodered_flow.png)
+* 兩組 MQTT 節點皆亮綠燈「已連接」，完整串接目前距離儀表、距離變化趨勢、警報狀態與遠端靜音按鈕。
+
+### Node-RED Dashboard 警報實測畫面（`http://127.0.0.1:1880/ui`）
+![Node-RED Dashboard](../docs/nodered_dashboard.png)
+* 實測靠近至 `8.4 cm` 持續 `1.4 秒`：折線圖明顯陡降、狀態顯示「【警報響起！】已靠近 1.4 秒」，並可點擊下方按鈕發送 `mute_alarm` 遠端靜音。
+
+---
+
+## 12. Demo 實測紀錄與三端同步運作（Q5 Proof）
 
 ### 三端同步運作流程（對應 `video/demo.mp4` 實機展示）
-1. **ESP32 實體板（Thonny 序列埠）**：每 2 秒輸出 `[連線] 距離: ... cm | 靠近: ... 秒 | 狀態: 正常 / 警報中`，收到指令立刻印 `>> 收到遠端靜音指令`。
-2. **Node-RED Flow ＋ Dashboard（`http://127.0.0.1:1880/ui`）**：
-   * `mqtt in` → `拆解感測與警報狀態`（4 路輸出）→ **超音波偵測距離 Gauge** ＋ **距離變化趨勢折線圖 Chart** ＋ **環境／警報狀態文字** ＋ **遠端靜音按鈕 (`mute_alarm`)** → `mqtt out`。
-3. **ESP32 實測紀錄（Thonny 互動環境）**：
+1. **ESP32 實體板（Thonny 序列埠）**：每 0.2 秒測距、靠近滿 1 秒啟動蜂鳴器並即時上報，收到遠端靜音立刻關音。
+2. **ESP32 實測紀錄（Thonny 互動環境）**：
    ![ESP32 實測紀錄](../docs/demo_log.png)
    * 距離由 `40.3 cm` 降至 `20.8 cm` 維持正常；進入 `20 cm` 內（`7.8 cm`）並持續滿 `1.0 秒` 瞬間切換為「警報中」，`1.4 秒` 仍維持警報。
    * 電腦端同步累積寫入 **1,290 筆**紀錄於 `data/fridge_log.csv`（2026-12-21），完整實機運作與遠端靜音閉環詳見 `video/demo.mp4`。
 
 ---
 
-## 12. 測試案例表與驗證結果（Q5 Proof）
+## 13. 測試案例表與驗證結果（Q5 Proof）
 
 | 編號 | 輸入／測試情境 | 預期輸出 | 實際輸出（實測紀錄） | 結果 |
 | :---: | :--- | :--- | :--- | :---: |
@@ -169,7 +179,7 @@ def connect_with_backoff(
 
 ---
 
-## 13. 遇到的問題與解決過程（實戰踩坑紀錄）
+## 14. 遇到的問題與解決過程（實戰踩坑紀錄）
 
 ### 坑 1：課程 Broker `mqtt.clearsky.idv.tw` 連得上卻收不到訊息
 * **現象**：ESP32 與 Python 在 Port 1883（MQTT 3.1.1）皆回報連線成功，卻完全收不到任何轉發訊息。
@@ -182,7 +192,7 @@ def connect_with_backoff(
 
 ---
 
-## 14. 結論、必做檢核與未來工作
+## 15. 結論、必做檢核與未來工作
 
 ### 系統成果總結
 * 完成一套可實際運作的 **ESP32 + MQTT + Node-RED + Python (`uv`)** 冰箱未關／異常靠近警報系統。
@@ -195,7 +205,7 @@ def connect_with_backoff(
 
 ---
 
-## 15. 參考資料與 AI 使用聲明
+## 16. 參考資料與 AI 使用聲明
 
 ### 參考資料
 * MicroPython 官方文件（`machine`, `umqtt.simple`）：https://docs.micropython.org/

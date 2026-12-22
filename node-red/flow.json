@@ -28,7 +28,7 @@
         "type": "function",
         "z": "tab_fridge",
         "name": "拆解感測與警報狀態",
-        "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') { return null; }\nconst d = p.dist;\nconst t = (p.temp !== null && p.temp !== undefined) ? p.temp : '讀取失敗';\nconst h = (p.hum !== null && p.hum !== undefined) ? p.hum : '讀取失敗';\nconst sec = (p.close_sec !== null && p.close_sec !== undefined) ? p.close_sec : 0;\nconst msgGauge = (d !== null && d !== undefined) ? { payload: d } : null;\nconst msgChart = (d !== null && d !== undefined) ? { payload: d } : null;\nconst msgEnv = { payload: '溫度 ' + t + ' °C / 濕度 ' + h + ' %' };\nconst msgStatus = { payload: p.alarm ? ('【警報響起！】已靠近 ' + sec + ' 秒') : ('正常（靠近 ' + sec + ' 秒）') };\nreturn [msgGauge, msgChart, msgEnv, msgStatus];",
+        "func": "const p = msg.payload;\nif (!p || typeof p !== 'object') { return null; }\nconst d = p.dist;\nconst sec = (p.close_sec !== null && p.close_sec !== undefined) ? p.close_sec : 0;\nconst msgGauge = (d !== null && d !== undefined) ? { payload: d } : null;\nconst msgChart = (d !== null && d !== undefined) ? { payload: d } : null;\nconst msgStatus = { payload: p.alarm ? ('【警報響起！】已靠近 ' + sec + ' 秒') : ('正常（靠近 ' + sec + ' 秒）') };\nreturn [msgGauge, msgChart, null, msgStatus];",
         "outputs": 4,
         "x": 380,
         "y": 160,
@@ -39,9 +39,7 @@
             [
                 "ui_chart_dist"
             ],
-            [
-                "ui_text_env"
-            ],
+            [],
             [
                 "ui_text_status"
             ]
@@ -106,20 +104,6 @@
         "wires": [
             []
         ]
-    },
-    {
-        "id": "ui_text_env",
-        "type": "ui_text",
-        "z": "tab_fridge",
-        "group": "ui_group_fridge",
-        "order": 3,
-        "name": "環境溫濕度",
-        "label": "環境資訊：",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "x": 630,
-        "y": 200,
-        "wires": []
     },
     {
         "id": "ui_text_status",
