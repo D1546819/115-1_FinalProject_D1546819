@@ -97,8 +97,7 @@
 │   └── topics.md                # MQTT Topic 規劃表與失效處理說明
 ├── slides/
 │   ├── final_project.pdf        # 期末專題投影片（PDF 必繳，16 頁）
-│   ├── final_project.pptx       # 期末專題投影片原始檔（PowerPoint）
-│   └── final_project.md         # 期末專題投影片原始檔（Markdown）
+│   └── final_project.pptx       # 期末專題投影片原始檔（PowerPoint）
 └── video/
     └── demo.mp4                 # 5～10 分鐘實機口述介紹影片（隨壓縮檔繳交）
 ```
